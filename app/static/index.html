@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSPy Playground</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-title">DSPy Playground</div>
+          <div class="brand-sub">FastAPI + DSPy + OpenAI</div>
+        </div>
+
+        <nav class="menu" aria-label="Feature menu">
+          <button class="menu-item" data-feature="qa">Basic Q&A</button>
+          <button class="menu-item" data-feature="cot">Chain of Thought</button>
+          <button class="menu-item" data-feature="typed">Typed Predictions</button>
+          <button class="menu-item" data-feature="rag">Retrieval Augmented Generation</button>
+          <button class="menu-item" data-feature="multihop">Multihop Reasoning</button>
+          <button class="menu-item" data-feature="teleprompter">Teleprompter (Few-shot)</button>
+          <button class="menu-item" data-feature="assistant">Assistant (ReAct)</button>
+          <button class="menu-item" data-feature="data_generation">Data Generation</button>
+          <button class="menu-item" data-feature="fine_tuning">Fine-tuning</button>
+          <button class="menu-item" data-feature="inspect_history">Inspect History (DSPy)</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" data-feature="chat">Chat (raw)</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <div id="featureTitle" class="topbar-title">Basic Q&A</div>
+            <div id="featureDesc" class="topbar-desc">A minimal dspy.Predict example: question → answer.</div>
+          </div>
+          <div class="topbar-right">
+            <a class="link" href="/docs" target="_blank" rel="noreferrer">API Docs</a>
+          </div>
+        </header>
+
+        <section class="panel">
+          <div class="split">
+            <div>
+              <form id="runForm" class="form">
+                <div class="grid">
+                  <label class="field">
+                    <div class="label">Model</div>
+                    <input id="model" class="input" placeholder="openai/gpt-4o-mini" />
+                  </label>
+
+                  <label class="field">
+                    <div id="kLabel" class="label">k (retrieval)</div>
+                    <input id="k" class="input" type="number" min="1" max="10" placeholder="3" />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <div class="label">System (optional)</div>
+                  <input id="system" class="input" placeholder="e.g., You are a concise assistant." />
+                </label>
+
+                <label class="field">
+                  <div id="inputLabel" class="label">Input</div>
+                  <textarea id="input" class="textarea" rows="5" placeholder="Type here..."></textarea>
+                </label>
+
+                <div class="actions">
+                  <button id="runBtn" class="button" type="submit">Run</button>
+                  <button id="clearBtn" class="button button-secondary" type="button">Clear output</button>
+                </div>
+
+                <div id="status" class="status"></div>
+              </form>
+
+              <div class="output">
+                <div class="output-title">Output</div>
+                <pre id="output" class="output-box"></pre>
+              </div>
+            </div>
+
+            <aside class="side">
+              <section class="card">
+                <div class="card-title">Help</div>
+                <div id="helpTitle" class="help-title"></div>
+                <div id="helpText" class="help-text"></div>
+
+                <div class="card-subtitle">Hints</div>
+                <div id="hints" class="hints"></div>
+
+                <div class="card-subtitle">Examples</div>
+                <div id="examples" class="examples"></div>
+              </section>
+
+              <section class="card">
+                <div class="card-title">History</div>
+                <div class="history-actions">
+                  <button id="clearHistoryBtn" class="button button-secondary" type="button">Clear history</button>
+                </div>
+                <div id="history" class="history"></div>
+              </section>
+
+              <section id="inspectPanel" class="card" style="display: none">
+                <div class="card-title">DSPy Inspect History</div>
+                <div class="inspect-controls">
+                  <label class="inspect-field">
+                    <div class="label">n (last calls)</div>
+                    <input id="inspectN" class="input" type="number" min="1" max="50" value="5" />
+                  </label>
+                  <button id="inspectRefreshBtn" class="button button-secondary" type="button">Refresh</button>
+                </div>
+                <pre id="inspectOutput" class="inspect-output"></pre>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
